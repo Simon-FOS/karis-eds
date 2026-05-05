@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Comprehensive educational consultancy services from Karis EDS Consult - Teacher Training, School Evaluation, Academic Advising, Policy Development, EdTech Integration, and Study Abroad Programs.">
+    <meta name="keywords" content="educational services, teacher training, school evaluation, academic advising, policy development, edtech, study abroad, Nigeria">
+    <meta name="author" content="Karis EDS Consult">
+    <title>Our Services | Karis EDS Consult</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="static/img/logo.png">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="static/css/style.css">
+    
+    <style>
+        /* Additional styles specific to services page - consistent with homepage */
+        .services-hero-section {
+            position: relative;
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 70px;
+            overflow: hidden;
+        }
+        
+        .services-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 0;
+        }
+        
+        .services-hero-content {
+            position: relative;
+            z-index: 2;
+            color: #ffffff;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 0;
+        }
+        
+        .services-hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+        
+        .services-hero-title span {
+            color: #ffd700;
+        }
+        
+        .services-hero-desc {
+            font-size: 1.125rem;
+            color: #e2e8f0;
+            line-height: 1.8;
+        }
+        
+        /* Full Services Grid */
+        .full-services-section {
+            padding: 5rem 0;
+            background: #ffffff;
+        }
+        
+        .full-services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .full-service-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .full-service-card:hover {
+            transform: translateY(-5px);
+            border-color: #2b6cb0;
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .full-service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #2b6cb0, #4299e1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .full-service-icon i {
+            font-size: 2rem;
+            color: #ffffff;
+        }
+        
+        .full-service-title {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+        
+        .full-service-description {
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .full-service-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .full-service-features span {
+            font-size: 0.75rem;
+            color: #2d3748;
+            background: #f7fafc;
+            padding: 0.25rem 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .full-service-features span i {
+            font-size: 0.625rem;
+            color: #2b6cb0;
+        }
+        
+        .service-cta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #2b6cb0;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .service-cta-link i {
+            transition: transform 0.3s ease;
+        }
+        
+        .service-cta-link:hover {
+            color: #1a202c;
+            text-decoration: none;
+        }
+        
+        .service-cta-link:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Process Section */
+        .process-section {
+            padding: 5rem 0;
+            background: #f7fafc;
+        }
+        
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+        
+        .process-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .process-item-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: #2b6cb0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .process-item-icon i {
+            font-size: 1.5rem;
+            color: #ffffff;
+        }
+        
+        .process-item h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .process-item p {
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .full-services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .process-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .services-hero-title {
+                font-size: 2rem;
+            }
+            .full-services-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to Content Link -->
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- Header -->
+    <header class="site-header" id="header">
+        <div class="header-inner">
+            <div class="container header-container">
+                <!-- Logo -->
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="static/img/karis.png" alt="Karis EDS Consult Logo" width="180" height="60">
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="main-navigation">
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html" class="active">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="header-widgets">
+                    <button class="mobile-menu-toggle" aria-label="Menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div class="mobile-nav">
+            <ul class="mobile-nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main" class="site-main">
+
+        <!-- Services Hero Section -->
+        <section class="services-hero-section">
+            <div class="services-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&h=500&fit=crop');"></div>
+            <div class="overlay"></div>
+            <div class="container services-hero-content">
+                <h1 class="services-hero-title">Our <span>Services</span></h1>
+                <p class="services-hero-desc">Comprehensive educational consultancy solutions designed to transform institutions, empower educators, and inspire learners. Explore our complete range of professional services below.</p>
+            </div>
+        </section>
+
+        <!-- All Services Section - Complete List -->
+        <section class="full-services-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Complete <span>Service List</span></h2>
+                    <div class="section-divider"></div>
+                    <p class="section-subtitle">Professional consultancy solutions tailored to your institution's needs</p>
+                </div>
+
+                <div class="full-services-grid">
+                    <!-- Service 1 - Teacher Training -->
+                    <div class="full-service-card">
+                        <div class="full-service-icon">
+                            <i class="fas fa-chalkboard-user"></i>
+                        </div>
+                        <h3 class="full-service-title">Teacher Training</h3>
+                        <p class="full-service-description">We design and deliver professional development programs that equip educators with modern teaching strategies, classroom management techniques, and subject-specific expertise. Our training ensures teachers remain confident, innovative, and effective in nurturing student success.</p>
+                        <div class="full-service-features">
+                            <span><i class="fas fa-check-circle"></i> Modern Pedagogy</span>
+                            <span><i class="fas fa-check-circle"></i> Classroom Management</span>
+                            <span><i class="fas fa-check-circle"></i> Subject Expertise</span>
+                        </div>
+                        <a href="contact.html" class="service-cta-link">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <!-- Service 2 - Teacher Orientation -->
+                    <div class="full-service-card">
+                        <div class="full-service-icon">
+                            <i class="fas fa-people-arrows"></i>
+                        </div>
+                        <h3 class="full-service-title">Teacher Orientation</h3>
+                        <p class="full-service-description">We design and deliver orientation programs to help new teachers transition smoothly into their roles. We provide guidance on school culture, policies, and expectations, enabling educators to quickly adapt and contribute meaningfully to the learning environment.</p>
+                        <div class="full-service-features">
+                            <span><i class="fas fa-check-circle"></i> Smooth Transition</span>
+                            <span><i class="fas fa-check-circle"></i> School Culture</span>
+                            <span><i class="fas fa-check-circle"></i> Policy Guidance</span>
+                        </div>
+                        <a href="contact.html" class="service-cta-link">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <!-- Service 3 - Policy Development & Advisory -->
+                    <div class="full-service-card">
+                        <div class="full-service-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3 class="full-service-title">Policy Development & Advisory</h3>
+                        <p class="full-service-description">We support schools and educational institutions in crafting evidence-based policies that align with global best practices. Our advisory services ensure that governance frameworks are practical, inclusive, and responsive to evolving educational needs.</p>
+                        <div class="full-service-features">
+                            <span><i class="fas fa-check-circle"></i> Evidence-Based</span>
+                            <span><i class="fas fa-check-circle"></i> Global Standards</span>
+                            <span><i class="fas fa-check-circle"></i> Governance</span>
+                        </div>
+                        <a href="contact.html" class="service-cta-link">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <!-- Service 4 - School Evaluation -->
+                    <div class="full-service-card">
+                        <div class="full-service-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="full-service-title">School Evaluation</h3>
+                        <p class="full-service-description">Through comprehensive assessments, we evaluate school performance across academics, administration, and student well-being. Our evaluations highlight strengths, identify areas for improvement, and provide actionable recommendations for sustainable growth.</p>
+                        <div class="full-service-features">
+                            <span><i class="fas fa-check-circle"></i> Comprehensive</span>
+                            <span><i class="fas fa-check-circle"></i> Actionable Insights</span>
+                            <span><i class="fas fa-check-circle"></i> Growth Plans</span>
+                        </div>
+                        <a href="contact.html" class="service-cta-link">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <!-- Service 5 - Staff Evaluation -->
+                    <div class="full-service-card">
+                        <div class="full-service-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h3 class="full-service-title">Staff Evaluation</h3>
+                        <p class="full-service-description">We implement fair and transparent staff appraisal systems that measure performance, encourage professional growth, and foster accountability. Our evaluations help institutions recognize excellence and support continuous improvement.</p>
+                        <div class="full-service-features">
+                            <span><i class="fas fa-check-circle"></i> Transparent</span>
+                            <span><i class="fas fa-check-circle"></i> Performance Metrics</span>
+                            <span><i class="fas fa-check-circle"></i> Growth Focused</span>
+                        </div>
+                        <a href="contact.html" class="service-cta-link">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <!-- Service 6 - School Impact Measurement -->
+                    <div class="full-service-card">
+                        <div class="full-service-icon">
+                            <i class="fas fa-chart-simple"></i>
+                        </div>
+                        <h3 class="full-service-title">School Impact Measurement</h3>
+                        <p class="full-service-description">We measure the broader impact of schools on students, families, and communities. By analyzing outcomes beyond academics, we provide insights into how institutions contribute to social development and long-term success.</p>
+                        <div class="full-service-features">
+                            <span><i class="fas fa-check-circle"></i> Social Impact</span>
+                            <span><i class="fas fa-check-circle"></i> Community Insights</span>
+                            <span><i class="fas fa-check-circle"></i> Long-term Success</span>
+                        </div>
+                        <a href="contact.html" class="service-cta-link">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <!-- Service 7 - Academic Advising -->
+                    <div class="full-service-card">
+                        <div class="full-service-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="full-service-title">Academic Advising</h3>
+                        <p class="full-service-description">Our academic advising services guide students in making informed decisions about their educational pathways. We help learners select courses, plan careers, and achieve personal and academic goals with confidence.</p>
+                        <div class="full-service-features">
+                            <span><i class="fas fa-check-circle"></i> Course Selection</span>
+                            <span><i class="fas fa-check-circle"></i> Career Planning</span>
+                            <span><i class="fas fa-check-circle"></i> Goal Setting</span>
+                        </div>
+                        <a href="contact.html" class="service-cta-link">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <!-- Service 8 - Educational Technology Integration -->
+                    <div class="full-service-card">
+                        <div class="full-service-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="full-service-title">Educational Technology Integration</h3>
+                        <p class="full-service-description">We assist schools in adopting digital tools and platforms that enhance teaching and learning. From e-learning systems to interactive classrooms, our solutions ensure technology is seamlessly integrated into everyday practice.</p>
+                        <div class="full-service-features">
+                            <span><i class="fas fa-check-circle"></i> Digital Tools</span>
+                            <span><i class="fas fa-check-circle"></i> E-Learning</span>
+                            <span><i class="fas fa-check-circle"></i> Interactive Classrooms</span>
+                        </div>
+                        <a href="contact.html" class="service-cta-link">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <!-- Service 9 - Study Abroad Programs -->
+                    <div class="full-service-card">
+                        <div class="full-service-icon">
+                            <i class="fas fa-globe-africa"></i>
+                        </div>
+                        <h3 class="full-service-title">Study Abroad Programs</h3>
+                        <p class="full-service-description">We provide expert guidance for students seeking international education opportunities. Our services cover program selection, application support, and cultural preparation, ensuring a smooth transition to global learning experiences.</p>
+                        <div class="full-service-features">
+                            <span><i class="fas fa-check-circle"></i> Program Selection</span>
+                            <span><i class="fas fa-check-circle"></i> Application Support</span>
+                            <span><i class="fas fa-check-circle"></i> Cultural Prep</span>
+                        </div>
+                        <a href="contact.html" class="service-cta-link">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Process Section -->
+        <section class="process-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Our <span>Process</span></h2>
+                    <div class="section-divider"></div>
+                    <p class="section-subtitle">A proven methodology that delivers exceptional results</p>
+                </div>
+                <div class="process-grid">
+                    <div class="process-item">
+                        <div class="process-item-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Discovery Call</h3>
+                        <p>Initial consultation to understand your needs</p>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-item-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h3>Needs Assessment</h3>
+                        <p>Comprehensive evaluation of your situation</p>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-item-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Strategy Development</h3>
+                        <p>Customized action plan creation</p>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-item-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Implementation</h3>
+                        <p>Hands-on support and execution</p>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-item-icon">
+                            <i class="fas fa-chart-simple"></i>
+                        </div>
+                        <h3>Evaluation</h3>
+                        <p>Continuous monitoring and optimization</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section (reusing homepage style) -->
+        <section class="why-choose-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Why Choose <span>Karis EDS Consult</span></h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="why-choose-grid">
+                    <div class="why-item">
+                        <i class="fas fa-star"></i>
+                        <h3>Proven Expertise</h3>
+                        <p>Years of experience in educational consultancy with a track record of success</p>
+                    </div>
+                    <div class="why-item">
+                        <i class="fas fa-handshake"></i>
+                        <h3>Tailored Solutions</h3>
+                        <p>Customized strategies designed to meet your institution's unique needs</p>
+                    </div>
+                    <div class="why-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Measurable Results</h3>
+                        <p>Data-driven approaches with clear metrics for success</p>
+                    </div>
+                    <div class="why-item">
+                        <i class="fas fa-users"></i>
+                        <h3>Expert Team</h3>
+                        <p>Dedicated professionals passionate about educational excellence</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="about-cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready to Transform Your Institution?</h2>
+                    <p>Let's discuss how our services can help you achieve your educational goals.</p>
+                    <a href="contact.html" class="btn btn-primary">Request a Consultation <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>Karis <span>EDS Consult</span></h3>
+                    <p>Committed to supporting schools, educational institutions, teachers, and students with professional consultancy solutions tailored to improve educational outcomes, institutional growth, and academic excellence.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> <a href="tel:+2349013161698">+234 901 316 1698</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:karisedsconsult@gmail.com">karisedsconsult@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Karis EDS Consult. All rights reserved. | Powered by Sidasoft Technologies</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-top" class="scroll-top" aria-label="Scroll to Top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- WhatsApp Chat Button -->
+    <div class="whatsapp-chat" id="whatsapp-chat">
+        <a href="https://wa.me/2349013161698" target="_blank" class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i>
+            <span class="whatsapp-text">Chat on WhatsApp</span>
+        </a>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="static/js/main.js"></script>
+</body>
+</html>
